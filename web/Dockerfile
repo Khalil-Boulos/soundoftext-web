@@ -1,5 +1,5 @@
 # ----------- Builder ----------
-FROM node:12.14-alpine as builder
+FROM node:22-alpine AS builder
 
 WORKDIR /usr/src/app
 
@@ -7,9 +7,11 @@ COPY package.json    .
 COPY yarn.lock       .
 COPY .env.production .
 COPY src             src
+COPY index.html     .
+COPY vite.config.js .
 COPY public          public
 
-RUN yarn install --production --pure-lockfile
+RUN yarn install --frozen-lockfile
 RUN yarn build
 
 # ----------- Production ----------

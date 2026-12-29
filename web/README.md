@@ -27,6 +27,10 @@ Using Prettier is enforced in this repository. If your commit fails, simply run
 
 ## Prerequisites
 
+### Node
+
+Node 22.22.2 or newer.
+
 ### Yarn Dependencies
 
 ```
@@ -46,6 +50,15 @@ To start the development server:
 yarn start
 ```
 
+Then open http://localhost:3000.
+
+## Checks
+
+```
+yarn test
+yarn build
+```
+
 # Deployment
 
 ## Configuration
@@ -53,13 +66,9 @@ yarn start
 You will likely need to change the production configuration file:
 `.env.production`.
 
-Explanation:
+- `VITE_SOUNDS_API`: root api for sounds creation
 
-- `REACT_APP_DONATIONS_API`: root api for stripe donations
-- `REACT_APP_SOUNDS_API`: root api for sounds creation
-- `REACT_APP_STRIPE_KEY`: public stripe key needed to interact with donations
-  api
-
+The value is built into the site, so rebuild after changing it.
 
 ## Manual Deployment
 
